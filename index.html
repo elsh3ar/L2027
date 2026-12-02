@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cinzel:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5a2a3a;--rose:#e88fa0;--rose2:#f4a8b6;--card:#fff;--bg1:#fff5f8;--bg2:#ffc9d4}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;font-family:'Tajawal',sans-serif;color:var(--ink)}
+body{background:linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden}
+.hide{display:none!important}
+/* ---------- splash ---------- */
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+background:radial-gradient(circle at 80% 30%,#ffe3ea 0,transparent 45%),linear-gradient(180deg,#fff7fa,#ffc9d4);transition:opacity .8s}
+.search{display:flex;align-items:center;gap:12px;width:86%;max-width:380px;height:56px;padding:0 8px 0 22px;background:#fff;border-radius:40px;box-shadow:0 10px 30px rgba(232,143,160,.25);font-weight:500;font-size:16px}
+.search .t{flex:1;white-space:nowrap}
+.search i{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#f4a8b6,#e88fa0);display:grid;place-items:center;order:2}
+.search svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.2}
+.pill{padding:14px 30px;background:#fff;border-radius:40px;font-weight:700;box-shadow:0 8px 24px rgba(232,143,160,.25);animation:pop .5s both}
+.dots{display:flex;gap:6px;padding:12px 18px;background:#fff;border-radius:30px;box-shadow:0 6px 18px rgba(232,143,160,.2)}
+.dots b{width:7px;height:7px;border-radius:50%;background:var(--rose);animation:bl 1s infinite}
+.dots b:nth-child(2){animation-delay:.2s}.dots b:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.25;transform:scale(.7)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+#burst{position:fixed;inset:0;z-index:51;display:grid;place-items:center;background:linear-gradient(180deg,#fff7fa,#ffc9d4);animation:fadein .6s}
+@keyframes fadein{from{opacity:0}}
+#burst .ring{position:absolute;width:170px;height:170px;border-radius:50%;border:1.5px solid rgba(232,143,160,.5);background:rgba(255,255,255,.35);animation:ring 1.6s ease-out forwards}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(2.6);opacity:0}}
+#burst .tx{text-align:center;animation:pop .9s .5s both}
+.orn{color:var(--rose);letter-spacing:14px;font-size:15px;margin-bottom:12px}
+.big{font-family:'Aref Ruqaa',serif;font-size:34px;color:#7a2d45}
+.sp{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--rose2);animation:fl 2s ease-out forwards}
+@keyframes fl{to{transform:translate(var(--x),var(--y));opacity:0}}
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px;background:#2a1414;transition:opacity .9s}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(1.1)}
+#intro>*:not(video){position:relative}
+.y{font-family:'Cinzel',serif;font-size:58px;font-weight:700;letter-spacing:4px;background:linear-gradient(180deg,#f3d8a8,#c9945a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.names{font-family:'Aref Ruqaa',serif;font-size:34px;margin:14px 0 18px}
+#intro p{font-size:15px;line-height:1.9;opacity:.92;max-width:320px;text-shadow:0 1px 6px #0006}
+.glass{margin-top:30px;padding:14px 38px;border-radius:40px;border:1.5px solid rgba(255,255,255,.55);background:rgba(120,70,70,.45);backdrop-filter:blur(8px);color:#fff;font:700 16px 'Tajawal';cursor:pointer;animation:fadein 1.2s}
+/* ---------- music btn ---------- */
+#mus{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:#2b2a45;color:#fff;display:grid;place-items:center;font-size:20px;cursor:pointer}
+body:not(.dk) #mus{background:#fff;color:var(--rose);border-color:#f3c9d2;box-shadow:0 4px 14px rgba(232,143,160,.3)}
+#mus.off span{opacity:.5;text-decoration:line-through}
+/* ---------- main ---------- */
+main{max-width:480px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top)) 16px 120px}
+h2{font-family:'Aref Ruqaa',serif;font-size:27px;text-align:center;margin:44px 0 22px;color:#4a1f2e}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cnt{background:#fff;border-radius:18px;padding:16px 4px 12px;text-align:center;box-shadow:0 8px 22px rgba(232,143,160,.18)}
+.cnt b{display:block;font-family:'Cinzel',serif;font-size:24px;color:#b4607a}
+.cnt small{font-size:12px;font-weight:500}
+.card{background:#fff;border-radius:20px;padding:24px 20px;margin-bottom:14px;text-align:center;font-weight:500;font-size:16px;line-height:1.85;box-shadow:0 8px 22px rgba(232,143,160,.16)}
+.gift{position:relative;height:140px;border-radius:22px;margin-bottom:14px;background:#fff;overflow:hidden;cursor:pointer;box-shadow:0 8px 22px rgba(232,143,160,.16);transition:transform .6s,opacity .5s}
+.gift:before,.gift:after{content:"";position:absolute;background:#fbd3db}
+.gift:before{left:0;right:0;top:50%;height:22px;transform:translateY(-50%)}
+.gift:after{top:0;bottom:0;left:50%;width:22px;transform:translateX(-50%)}
+.gift i{position:absolute;z-index:2;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:linear-gradient(135deg,#f4a8b6,#e0788f);display:grid;place-items:center;font-style:normal;font-size:20px;box-shadow:0 6px 14px rgba(224,120,143,.45);animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.gift .hand{position:absolute;z-index:3;left:calc(50% + 6px);top:calc(50% + 8px);font-size:30px;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));transform-origin:30% 10%;animation:tap 1.4s infinite;pointer-events:none}
+.gift .rip{position:absolute;z-index:1;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:2px solid #e0788f;animation:rip 1.4s infinite;pointer-events:none}
+@keyframes tap{0%,100%{transform:translate(8px,10px) scale(1)}40%{transform:translate(0,0) scale(.85)}55%{transform:translate(0,0) scale(.85)}}
+@keyframes rip{0%,35%{transform:scale(1);opacity:0}45%{opacity:.8}100%{transform:scale(2.4);opacity:0}}
+.gift.open{transform:perspective(600px) rotateX(80deg) scale(.6);opacity:0}
+.msg{animation:pop .6s both}
+.ph{background:#fff;border-radius:22px;padding:10px 10px 6px;margin-bottom:16px;box-shadow:0 8px 22px rgba(232,143,160,.16)}
+.ph .im{aspect-ratio:3/4;border-radius:16px;background:#f6dfe5 center/cover;cursor:zoom-in;overflow:hidden}
+.ph .im img{width:100%;height:100%;object-fit:cover;display:block}
+.ph p{padding:14px 8px 10px;text-align:center;font-weight:500;line-height:1.8}
+.il{text-align:center;margin:40px 0 24px;color:var(--rose)}
+.il .ln{display:flex;align-items:center;gap:12px;justify-content:center}
+.il .ln:before,.il .ln:after{content:"";width:70px;height:1px;background:#e8b4c0}
+.il h3{font-family:'Cinzel',serif;font-size:26px;letter-spacing:3px;margin-top:16px;font-weight:500;color:#c4768a}
+.vid{background:#fff;border-radius:22px;padding:10px;margin-bottom:16px;box-shadow:0 8px 22px rgba(232,143,160,.16)}
+.vid video{width:100%;border-radius:16px;background:#000;display:block;aspect-ratio:9/16;object-fit:contain}
+#fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:55;padding:15px 52px;border-radius:40px;border:0;background:#fff;color:var(--ink);font:700 16px 'Tajawal';box-shadow:0 10px 26px rgba(232,143,160,.4);cursor:pointer}
+/* ---------- letter ---------- */
+#letter{position:fixed;inset:0;z-index:70;overflow:auto;background:linear-gradient(180deg,#ffd9e1,#ffbcc9);padding:calc(40px + env(safe-area-inset-top)) 16px 90px;text-align:center;animation:fadein .6s}
+.lc{max-width:440px;margin:0 auto;background:linear-gradient(180deg,#fff,#fff0f4);border-radius:30px;padding:22px 22px 24px;box-shadow:0 14px 34px rgba(232,143,160,.35)}
+.tag{display:inline-block;padding:6px 18px;border-radius:20px;border:1px solid #f1c3cd;background:#ffe9ee;font-family:'Cinzel',serif;font-size:13px;color:#8a3a50;letter-spacing:2px}
+.lc h3{font-family:'Aref Ruqaa',serif;font-size:25px;margin:16px 0 14px;color:#4a1f2e}
+.lc p{font-weight:500;line-height:2.05;margin-bottom:14px;font-size:15.5px}
+.lc hr{border:0;height:1px;background:linear-gradient(90deg,transparent,#e8b4c0,transparent);margin:14px 0}
+.sig{font-weight:700;font-size:20px;color:#d9788f}
+.back{display:inline-block;margin-top:20px;padding:12px 34px;border-radius:30px;border:0;background:#fff;font:700 15px 'Tajawal';color:var(--ink);box-shadow:0 6px 16px rgba(232,143,160,.3);cursor:pointer}
+/* ---------- lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:80;background:rgba(70,50,54,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff;text-align:center}
+#lb img{max-width:100%;max-height:62vh;border-radius:14px;background:#fff}
+#lb p{margin:16px 0 14px;font-size:15px;line-height:1.8;opacity:.92}
+#lb .nav{display:flex;align-items:center;gap:22px}
+#lb .nav button,#lbx{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+#lb .nav span{font-family:'Cinzel',serif;letter-spacing:2px}
+#lbx{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;border:0;font-size:24px}
+</style>
+</head>
+<body>
+
+<!-- ===== splash ===== -->
+<div id="splash">
+  <div class="search"><div class="t" id="typed"></div><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></i></div>
+  <div id="res"></div>
+</div>
+<div id="burst" class="hide"><div class="ring"></div>
+  <div class="tx"><div class="orn">✦ ♥ ✦</div><div class="big">هيا ليالي نن عيوني</div></div>
+</div>
+
+<!-- ===== intro ===== -->
+<div id="intro" class="hide">
+  <video id="bg" src="bg.mp4" autoplay muted loop playsinline></video>
+  <div class="y">2027</div>
+  <div class="names">أحمد &amp; ليالي</div>
+  <p>كل سنة وإنتِ أحلى حاجة في حياتي، ويا رب 2027<br>تكون كلها فرحة وإحنا سوا ❤️</p>
+  <button class="glass" id="go">دوسي هنا 🙈</button>
+</div>
+
+<button id="mus" class="off" aria-label="music"><span>♫</span></button>
+<audio id="aud" src="1.mp3" loop preload="auto"></audio>
+
+<!-- ===== main ===== -->
+<main id="main" class="hide">
+  <h2>بقالنا مع بعض🙈♥</h2>
+  <div class="grid" id="cnt"></div>
+
+  <h2>وعودي ليكي ❤️</h2>
+  <div class="card">أوعدك أفضل جنبك وأكون سندك في كل وقت.</div>
+  <div class="card">أوعدك أفضل أختارك كل يوم وأفضل أحاول أخلي أيامك أحلى.</div>
+  <div class="card">أوعدك إن كل سنة جديدة نعيشها سوا تكون أحلى من اللي قبلها.</div>
+
+  <h2>رسائل صغيرة من قلبي ليكي 💌</h2>
+  <div id="gifts"></div>
+
+  <h2>الصور 😍</h2>
+  <div id="photos"></div>
+
+  <div class="il"><div class="ln">♥</div><h3>I Love You</h3></div>
+  <div class="vid"><video src="v1.mp4" controls playsinline preload="metadata"></video></div>
+  <div class="vid"><video src="v2.mp4" controls playsinline preload="metadata"></video></div>
+  <div class="vid"><video src="v3.mp4" controls playsinline preload="metadata"></video></div>
+</main>
+<button id="fab" class="hide">دوسي ❤️</button>
+
+<!-- ===== letter ===== -->
+<div id="letter" class="hide">
+  <div class="lc">
+    <span class="tag">✦ 2027 ♥ ✦</span>
+    <h3>لأجمل واحدة في حياتي ❤️</h3>
+    <p>يا ليالي... يمكن الكلام عمره ما هيكفي يوصف قد إيه وجودك معايا مخلّي الدنيا ليها طعم تاني، بس أنا بحبك أوي ومن كل قلبي.</p>
+    <p>فرحان ومبسوط أوي إني داخل السنة الجديدة بأحلى وأجمل وأحنّ واحدة عرفتها في حياتي كلها، وإنتِ أجمل نعمة ربنا رزقني بيها.</p>
+    <p>يا رب تفضلي معايا دايمًا ومنوّرة أيامي، وتفضل ضحكتك مالية حياتي، وكل سنة وإحنا سوا وأقرب لبعض أكتر وأكتر ❤️✨</p>
+    <hr><div class="sig">أحمد 🧡 ليالي</div>
+  </div>
+  <button class="back" id="back">رجوع ‹</button>
+</div>
+
+<!-- ===== lightbox ===== -->
+<div id="lb" class="hide">
+  <button id="lbx">×</button>
+  <img id="lbi" alt=""><p id="lbp"></p>
+  <div class="nav"><button id="nx">›</button><span id="lbc"></span><button id="pv">‹</button></div>
+</div>
+
+<script>
+/* ====== إعدادات ====== */
+// تاريخ الارتباط: 21/10/2025 الساعة 3:23 ص (الشهر بيبدأ من 0 في جافاسكريبت)
+var START = new Date(2025, 9, 21, 3, 23, 0);
+
+var MSGS = [
+ "يمكن مش بعرف أعبّر دايمًا بالكلام، بس وجودك في حياتي هو أكتر حاجة مخلّياني مطمئن ومبسوط كل يوم ❤️",
+ "ضحكتك عندي بالدنيا كلها، وأحلى لحظة في يومي هي اللحظة اللي بشوفك فيها مبسوطة ومرتاحة 🥰",
+ "لو الزمن رجع بيا ألف مرة، هختارك إنتِ تاني وتالت من غير لحظة تفكير... بحبك يا ليالي ❤️"
+];
+// الصور: 1.jpg ... 7.jpg
+var PICS = [
+ "حتى لو بينا مسافات... قلبي دايمًا معاكي وقريب منك ❤️",
+ "عايزك ليا لوحدي... إنتِ أجمل اختيار اخترته في حياتي 🤍",
+ "معاكي كل لحظة بتبقى سحر وحكاية ما تنسيش ✨",
+ "أحلى وألطف حاجة بتفرح قلبي كل يوم 🥰",
+ "في حضنك بلاقي راحتي وأماني في الدنيا كلها 💜",
+ "أجمل سهرة عندي هي أي لحظة نقضيها سوا تحت القمر 🌙",
+ "إيدي في إيدك لآخر العمر... و2027 أجمل وإحنا مع بعض ❤️"
+ 
+];
+
+var $=function(i){return document.getElementById(i)};
+var aud=$('aud'), mus=$('mus'), muted=false;
+
+/* ---- splash typing ---- */
+var TXT="أجمل حاجة دخلت بيها 2027", k=0;
+(function type(){
+  $('typed').textContent=TXT.slice(0,++k);
+  if(k<TXT.length) return setTimeout(type,110);
+  $('res').innerHTML='<div class="dots"><b></b><b></b><b></b></div>';
+  setTimeout(function(){
+    $('res').innerHTML='<div class="pill">لقيناها ❤️</div>';
+    setTimeout(burst,1400);
+  },1500);
+})();
+function burst(){
+  $('splash').style.opacity=0;
+  var b=$('burst'); b.classList.remove('hide');
+  for(var i=0;i<22;i++){var s=document.createElement('i');s.className='sp';
+    var a=Math.random()*6.28,d=60+Math.random()*130;
+    s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');b.appendChild(s)}
+  setTimeout(function(){ $('splash').classList.add('hide'); },800);
+  setTimeout(function(){
+    b.style.transition='opacity .8s';b.style.opacity=0;
+    $('intro').classList.remove('hide'); document.body.classList.add('dk');
+    setTimeout(function(){b.classList.add('hide')},800);
+  },3400);
+}
+
+/* ---- intro -> main ---- */
+$('go').onclick=function(){
+  startMusic();
+  var i=$('intro'); document.body.classList.remove('dk'); i.style.opacity=0;
+  setTimeout(function(){ i.classList.add('hide'); $('main').classList.remove('hide'); $('fab').classList.remove('hide'); document.body.classList.add('light'); scrollTo(0,0); },900);
+};
+mus.onclick=function(){
+  if(aud.paused){muted=false;aud.play().catch(function(){})}
+  else{muted=true;aud.pause()}
+};
+aud.onplay=function(){mus.classList.remove('off')};
+aud.onpause=function(){mus.classList.add('off')};
+function startMusic(){ if(!muted&&aud.paused) aud.play().catch(function(){}); }
+// تشغيل تلقائي أول ما اللينك يفتح، ولو المتصفح منعه يشتغل مع أول لمسة
+startMusic(); aud.addEventListener('canplay',startMusic,{once:true});
+['pointerdown','touchstart','click','keydown'].forEach(function(ev){
+  document.addEventListener(ev,function(e){ if(e.target.closest&&e.target.closest('#mus'))return; startMusic(); },{passive:true});
+});
+
+/* ---- counters ---- */
+var labels=["السنوات","الأشهر","الأيام","الساعات","الدقائق","الثواني"];
+$('cnt').innerHTML=labels.map(function(l,i){return '<div class="cnt"><b id="c'+i+'">0</b><small>'+l+'</small></div>'}).join('');
+function tick(){
+  var n=new Date(), y=n.getFullYear()-START.getFullYear(), m=n.getMonth()-START.getMonth(), d=n.getDate()-START.getDate(),
+      h=n.getHours()-START.getHours(), mi=n.getMinutes()-START.getMinutes(), s=n.getSeconds()-START.getSeconds();
+  if(s<0){s+=60;mi--} if(mi<0){mi+=60;h--} if(h<0){h+=24;d--}
+  if(d<0){d+=new Date(n.getFullYear(),n.getMonth(),0).getDate();m--}
+  if(m<0){m+=12;y--}
+  [y,m,d,h,mi,s].forEach(function(v,i){$('c'+i).textContent=v});
+}
+tick(); setInterval(tick,1000);
+
+/* ---- gifts ---- */
+$('gifts').innerHTML=MSGS.map(function(t,i){return '<div class="gift" data-i="'+i+'"><i>🎁</i><span class="rip"></span><b class="hand">👆</b></div>'}).join('');
+$('gifts').onclick=function(e){
+  var g=e.target.closest('.gift'); if(!g) return;
+  g.classList.add('open');
+  setTimeout(function(){ g.outerHTML='<div class="card msg">'+MSGS[g.dataset.i]+'</div>'; },550);
+};
+
+/* ---- photos + lightbox ---- */
+$('photos').innerHTML=PICS.map(function(t,i){
+  return '<div class="ph"><div class="im" data-i="'+i+'"><img src="'+(i+1)+'.jpg" alt="" onerror="this.style.display=\'none\'"></div><p>'+t+'</p></div>';
+}).join('');
+var cur=0;
+function show(i){cur=(i+PICS.length)%PICS.length;$('lbi').src=(cur+1)+'.jpg';$('lbp').textContent=PICS[cur];$('lbc').textContent=(cur+1)+' / '+PICS.length}
+$('photos').onclick=function(e){var im=e.target.closest('.im');if(!im)return;show(+im.dataset.i);$('lb').classList.remove('hide')};
+$('pv').onclick=function(){show(cur-1)}; $('nx').onclick=function(){show(cur+1)};
+$('lbx').onclick=function(){$('lb').classList.add('hide')};
+
+/* ---- videos pause music ---- */
+document.querySelectorAll('.vid video').forEach(function(v){
+  v.onplay=function(){aud.pause()};
+  v.addEventListener('pause',resume); v.addEventListener('ended',resume);
+});
+function resume(){
+  var playing=[].some.call(document.querySelectorAll('.vid video'),function(v){return !v.paused&&!v.ended});
+  if(!playing&&!muted){aud.play().catch(function(){})}
+}
+
+/* ---- letter ---- */
+$('fab').onclick=function(){$('letter').classList.remove('hide');$('letter').scrollTop=0};
+$('back').onclick=function(){$('letter').classList.add('hide')};
+</script>
+</body>
+</html>
